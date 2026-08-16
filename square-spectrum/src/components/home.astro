@@ -1,0 +1,343 @@
+<main class="home">
+	<section class="hero" aria-labelledby="page-title">
+		<div class="hero-top">
+			<p class="label">HCI / ACCESSIBILITY / COMPUTING EDUCATION</p>
+			<p class="location">CHAPEL HILL, NC</p>
+		</div>
+
+		<div class="hero-main">
+			<h1 id="page-title">
+				Muskan
+				<span>Fatima</span>
+			</h1>
+
+			<div class="shapes" aria-hidden="true">
+				<div class="square"></div>
+				<div class="circle"></div>
+				<div class="triangle"></div>
+			</div>
+		</div>
+
+		<div class="hero-bottom">
+			<p class="intro">
+				I study accessibility, inclusion, and learning
+				in computing environments.
+			</p>
+
+			<a href="#research" class="scroll-link">
+				Research ↓
+			</a>
+		</div>
+	</section>
+
+	<section class="research" id="research" aria-labelledby="research-title">
+		<div class="section-label">
+			<p>01 / RESEARCH</p>
+		</div>
+
+		<div class="research-content">
+			<p class="research-kicker">COMPUTING EDUCATION</p>
+
+			<h2 id="research-title">
+				Who gets included
+				<span>in computing?</span>
+			</h2>
+
+			<p class="research-description">
+				My research examines how computing courses communicate
+				accessibility, accommodations, inclusion, and expectations
+				to students.
+			</p>
+
+			<div class="research-links">
+				<a href="#">View research ↗</a>
+				<a href="#">Syllabus guidelines ↗</a>
+			</div>
+		</div>
+
+		<div class="research-shape" aria-hidden="true"></div>
+	</section>
+</main>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+	}
+
+	:global(body) {
+		margin: 0;
+		background: #ffffff;
+		color: #0a0a0a;
+		font-family: Arial, Helvetica, sans-serif;
+	}
+
+	:global(a) {
+		color: inherit;
+	}
+
+	.home {
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.hero {
+		min-height: 100svh;
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		border-bottom: 2px solid #0a0a0a;
+	}
+
+	.hero-top {
+		display: flex;
+		justify-content: space-between;
+		gap: 2rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.hero-top p {
+		margin: 0;
+	}
+
+	.hero-main {
+		position: relative;
+		flex: 1;
+		display: flex;
+		align-items: center;
+	}
+
+	h1 {
+		position: relative;
+		z-index: 2;
+		margin: 0;
+		font-size: clamp(5rem, 15vw, 13rem);
+		font-weight: 700;
+		line-height: 0.78;
+		letter-spacing: -0.075em;
+	}
+
+	h1 span {
+		display: block;
+	}
+
+	.shapes {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.square {
+		position: absolute;
+		width: clamp(5rem, 11vw, 10rem);
+		aspect-ratio: 1;
+		background: #e60012;
+		top: 14%;
+		right: 8%;
+	}
+
+	.circle {
+		position: absolute;
+		width: clamp(7rem, 15vw, 13rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #0047ff;
+		right: 20%;
+		bottom: 7%;
+	}
+
+	.triangle {
+		position: absolute;
+		right: 2%;
+		bottom: 22%;
+		width: 0;
+		height: 0;
+		border-left: clamp(3rem, 6vw, 5rem) solid transparent;
+		border-right: clamp(3rem, 6vw, 5rem) solid transparent;
+		border-bottom: clamp(5rem, 10vw, 9rem) solid #ffd500;
+		transform: rotate(18deg);
+	}
+
+	.hero-bottom {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 3rem;
+	}
+
+	.intro {
+		max-width: 36rem;
+		margin: 0;
+		font-size: clamp(1.25rem, 2.4vw, 2rem);
+		line-height: 1.15;
+		letter-spacing: -0.03em;
+	}
+
+	.scroll-link {
+		font-size: 1rem;
+		font-weight: 700;
+		text-underline-offset: 0.3rem;
+	}
+
+	.scroll-link:hover,
+	.scroll-link:focus-visible {
+		text-decoration-thickness: 3px;
+	}
+
+	.research {
+		position: relative;
+		min-height: 100svh;
+		display: grid;
+		grid-template-columns: 1fr 3fr;
+		padding: 1.5rem;
+		background: #ffd500;
+		overflow: hidden;
+	}
+
+	.section-label {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.section-label p {
+		margin: 0;
+	}
+
+	.research-content {
+		position: relative;
+		z-index: 2;
+		align-self: center;
+		max-width: 65rem;
+	}
+
+	.research-kicker {
+		margin: 0 0 1.5rem;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(3.5rem, 9vw, 8rem);
+		line-height: 0.9;
+		letter-spacing: -0.065em;
+	}
+
+	h2 span {
+		display: block;
+	}
+
+	.research-description {
+		max-width: 38rem;
+		margin: 3rem 0;
+		font-size: clamp(1.15rem, 2vw, 1.6rem);
+		line-height: 1.35;
+	}
+
+	.research-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2rem;
+	}
+
+	.research-links a {
+		font-weight: 700;
+		text-underline-offset: 0.3rem;
+	}
+
+	.research-links a:hover,
+	.research-links a:focus-visible {
+		text-decoration-thickness: 3px;
+	}
+
+	.research-shape {
+		position: absolute;
+		width: clamp(14rem, 32vw, 32rem);
+		aspect-ratio: 1;
+		background: #0047ff;
+		right: -10%;
+		bottom: -20%;
+		transform: rotate(15deg);
+	}
+
+	:global(:focus-visible) {
+		outline: 4px solid #0047ff;
+		outline-offset: 5px;
+	}
+
+	@media (max-width: 700px) {
+		.hero {
+			min-height: 100svh;
+			padding: 1rem;
+		}
+
+		.location {
+			display: none;
+		}
+
+		.hero-main {
+			align-items: center;
+		}
+
+		h1 {
+			font-size: clamp(4.5rem, 25vw, 8rem);
+		}
+
+		.square {
+			top: 12%;
+			right: -4%;
+		}
+
+		.circle {
+			right: -10%;
+			bottom: 14%;
+			opacity: 0.95;
+		}
+
+		.triangle {
+			left: 4%;
+			right: auto;
+			bottom: 2%;
+		}
+
+		.hero-bottom {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 2rem;
+		}
+
+		.research {
+			grid-template-columns: 1fr;
+			gap: 5rem;
+			padding: 1rem;
+			padding-bottom: 8rem;
+		}
+
+		.research-content {
+			align-self: start;
+		}
+
+		.research-description {
+			margin: 2rem 0;
+		}
+
+		.research-shape {
+			width: 12rem;
+			right: -5rem;
+			bottom: -4rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+	}
+</style>
