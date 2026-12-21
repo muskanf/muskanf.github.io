@@ -44,6 +44,11 @@ const portfolio = {
 
   projects: [
     {
+      title: 'Accessibility in computing education',
+      detail: 'Studying how CS syllabi communicate accessibility and how a community-sourced textbook can support teaching accessible computing.',
+      guide: 'accessible-syllabi.html',
+    },
+    {
       title: 'Syllabus moodboards',
       detail: 'Visual exploration for my research on accessibility in computer science syllabi.',
       image: 'syllabus-moodboards.png',
@@ -55,10 +60,6 @@ const portfolio = {
       title: 'NoCapAfterCap',
       detail: 'Won 2nd place in the graduate category at the Datathon. I designed and built our project website.',
       url: 'https://vladmartiro.github.io/NoCapAfterCap/',
-    },
-    {
-      title: 'One Wish at CHI',
-      url: 'https://muskanf.github.io/onewishatchi/',
     },
     {
       title: 'Dino Club at UNC',
@@ -102,7 +103,7 @@ for (const [section, entries] of Object.entries(portfolio)) {
 
   const list = document.createElement('ul')
 
-  for (const { title, url, detail, instagram, image, alt, width, height } of entries) {
+  for (const { title, url, detail, guide, instagram, image, alt, width, height } of entries) {
     const item = document.createElement('li')
     const copy = document.createElement('div')
     const label = document.createElement(url ? 'a' : 'strong')
@@ -116,6 +117,13 @@ for (const [section, entries] of Object.entries(portfolio)) {
 
     if (detail) {
       copy.append(document.createElement('br'), detail)
+    }
+
+    if (guide) {
+      const link = document.createElement('a')
+      link.href = guide
+      link.textContent = 'Read the accessible syllabi guide →'
+      copy.append(document.createElement('br'), link)
     }
 
     if (instagram) {
@@ -149,3 +157,14 @@ for (const [section, entries] of Object.entries(portfolio)) {
 
   document.querySelector(`[data-section="${section}"]`).replaceChildren(list)
 }
+
+// Open the section when a link points to it, including the guide's back link.
+function openLinkedSection() {
+  const section = document.getElementById(location.hash.slice(1))
+  if (section instanceof HTMLDetailsElement) {
+    section.open = true
+  }
+}
+
+openLinkedSection()
+window.addEventListener('hashchange', openLinkedSection)

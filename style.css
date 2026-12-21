@@ -250,6 +250,61 @@ a:focus-visible {
   line-height: 1.65;
 }
 
+/* Accessible syllabi guide */
+.guide {
+  max-width: 58rem;
+  padding-top: clamp(24px, 6vw, 64px);
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.guide a:hover,
+.guide a:focus-visible {
+  color: #fff;
+}
+
+.guide :is(h1, h2, h3) {
+  color: #ffff00;
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+}
+
+.guide h1 {
+  margin: .65em 0 .35em;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  line-height: 1.04;
+}
+
+.guide h2 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  line-height: 1.25;
+}
+
+.guide p {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+}
+
+.guide-section,
+.guide-footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 55%);
+}
+
+.guide-section h3 {
+  max-width: 68ch;
+  margin: 1.3rem 0 .35rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.guide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+}
+
 @media (max-width: 540px) {
   .project-with-preview {
     grid-template-columns: 1fr;
