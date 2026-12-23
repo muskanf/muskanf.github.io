@@ -13,6 +13,17 @@
       <h1 id="top">Guidelines for Writing Accommodation Statements</h1>
     </header>
 
+    <nav class="guide-jump" aria-label="Jump to a guide section">
+      <a href="#section-a" aria-label="A. Visibility" title="A. Visibility" aria-current="location"><span>A</span></a>
+      <a href="#section-b" aria-label="B. Accommodations" title="B. Accommodations"><span>B</span></a>
+      <a href="#section-c" aria-label="C. Privacy" title="C. Privacy"><span>C</span></a>
+      <a href="#section-d" aria-label="D. Language" title="D. Language"><span>D</span></a>
+      <a href="#section-e" aria-label="E. Flexibility" title="E. Flexibility"><span>E</span></a>
+      <a href="#section-f" aria-label="F. Document access" title="F. Document access"><span>F</span></a>
+      <a href="#section-g" aria-label="G. CS courses" title="G. CS courses"><span>G</span></a>
+      <a href="#section-h" aria-label="H. Review" title="H. Review"><span>H</span></a>
+    </nav>
+
     <section class="guide-section" id="section-a">
       <h2>A. Making accessibility information visible</h2>
       <h3>A-1. Include a dedicated accessibility section.</h3>
@@ -183,9 +194,44 @@
     </section>
 
     <footer class="guide-footer">
+      <p>Muskan Fatima and Alannah Oleson. 2027.
+        <a href="https://2027.sigcse-ts.acm.org/track/sigcse-ts-2027-Papers-1">
+          First Impressions Matter: How CS Syllabi Communicate and Reflect Accessibility Norms
+        </a>.
+        ACM SIGCSE Technical Symposium on Computer Science Education.
+      </p>
       <a href="index.html#projects"><span aria-hidden="true">←</span> Back to Projects</a>
       <a href="#top"><span aria-hidden="true">↑</span> Back to top</a>
     </footer>
   </main>
+  <script>
+    const guideNav = document.querySelector('.guide-jump')
+    const dots = Array.from(guideNav.querySelectorAll('a'))
+    const sections = dots.map(dot => document.querySelector(dot.hash))
+    let currentDot = dots[0]
+
+    // Highlight the last section to reach the navigation rail.
+    function updateGuideDot() {
+      const readingLine = guideNav.getBoundingClientRect().bottom + 32
+      let nextDot = dots[0]
+
+      for (const [index, section] of sections.entries()) {
+        if (section.getBoundingClientRect().top <= readingLine) {
+          nextDot = dots[index]
+        }
+      }
+
+      if (nextDot !== currentDot) {
+        currentDot.removeAttribute('aria-current')
+        nextDot.setAttribute('aria-current', 'location')
+        currentDot = nextDot
+      }
+    }
+
+    window.addEventListener('scroll', updateGuideDot, { passive: true })
+    window.addEventListener('resize', updateGuideDot)
+    window.addEventListener('pageshow', updateGuideDot)
+    updateGuideDot()
+  </script>
 </body>
 </html>

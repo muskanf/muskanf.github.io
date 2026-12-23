@@ -285,6 +285,64 @@ a:focus-visible {
   margin: 0 0 1rem;
 }
 
+.guide-jump {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding-block: .25rem;
+  background: #194ae9;
+}
+
+.guide-jump a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 30px auto;
+  min-height: 44px;
+  border-radius: 50%;
+  font-size: .875rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.guide-jump a span {
+  grid-area: 2 / 1;
+  padding-bottom: .25rem;
+}
+
+.guide-jump a::before,
+.guide-jump a::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+
+.guide-jump a::before {
+  width: 10px;
+  height: 10px;
+  background: rgb(255 255 255 / 56%);
+}
+
+.guide-jump a::after {
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+}
+
+.guide-jump a:is(:hover, :focus-visible, [aria-current])::before {
+  background: #fff;
+}
+
+.guide-jump a:is(:hover, :focus-visible, [aria-current])::after {
+  border-color: rgb(255 255 255 / 70%);
+}
+
+.guide-section {
+  scroll-margin-top: 4.5rem;
+}
+
 .guide-section,
 .guide-footer {
   margin-top: 2rem;
@@ -303,6 +361,10 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem 2rem;
+}
+
+.guide-footer p {
+  flex-basis: 100%;
 }
 
 @media (max-width: 540px) {
